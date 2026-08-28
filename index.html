@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDHASH — Mental Health Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+</head>
+<body>
+<div id="app">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+        <div class="brand" data-nav="home">
+            <img src="logo-icon.png" alt="MEDHASH logo" class="logo-img">
+            <span class="brand-name">MEDHASH</span>
+        </div>
+
+        <nav class="nav-links" id="navLinks">
+            <button class="nav-btn" data-nav="home" data-i18n="nav_home">Home</button>
+            <button class="nav-btn" data-nav="responsible" data-i18n="nav_responsible">Responsible AI</button>
+            <span id="authNavArea" class="auth-nav-area"></span>
+        </nav>
+
+        <div class="nav-tools">
+            <select id="langSelect" title="Language">
+                <option value="en">EN</option>
+                <option value="hi">हिं</option>
+                <option value="es">ES</option>
+                <option value="te">తె</option>
+                <option value="ta">த</option>
+                <option value="kn">ಕನ್</option>
+                <option value="pa">ਪੰ</option>
+                <option value="bn">বাং</option>
+                <option value="bho">भोज</option>
+            </select>
+            <button id="themeToggle" title="Toggle theme">🌙</button>
+        </div>
+    </header>
+
+    <!-- ================= MAIN PAGES ================= -->
+    <main id="pages">
+
+        <!-- ---------- HOME ---------- -->
+        <section id="page-home" class="page active" data-intro="home">
+            <div class="hero">
+                <img src="logo-full.jpg" alt="MEDHASH — Solving Today, Healing Tomorrow" class="hero-logo">
+                <h1 data-i18n="hero_title">You don't have to carry it alone.</h1>
+                <p class="tagline" data-i18n="hero_tagline">MEDHASH is a private, colourful, AI-assisted space to understand your mind, spot change early, and reach help fast — built for both survivors and the counsellors who support them.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" data-action="start-victim" data-i18n="hero_cta_victim">I need support</button>
+                    <button class="btn btn-outline" data-action="start-counselor" data-i18n="hero_cta_counselor">I'm a Counsellor</button>
+                </div>
+                <p class="hero-note" data-i18n="hero_note">🔒 Runs entirely in your browser. Your entries are encrypted on this device.</p>
+            </div>
+
+            <h2 class="section-title" data-i18n="features_title">Everything inside MEDHASH</h2>
+            <div class="corner-grid" id="featureGrid">
+                <!-- filled by JS -->
+            </div>
+
+            <div class="cta-band">
+                <h3 data-i18n="cta_band_title">Ready to check in with yourself?</h3>
+                <button class="btn btn-primary" data-action="start-victim" data-i18n="cta_band_btn">Get Started — it's free</button>
+            </div>
+        </section>
+
+        <!-- ---------- AUTH ---------- -->
+        <section id="page-auth" class="page" data-intro="auth">
+            <div class="auth-card">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-authtab="signin" data-i18n="signin_tab">Sign In</button>
+                    <button class="tab-btn" data-authtab="signup" data-i18n="signup_tab">Sign Up</button>
+                </div>
+
+                <div class="role-picker">
+                    <label class="role-opt">
+                        <input type="radio" name="role" value="victim" checked>
+                        <span data-i18n="role_victim">🧑 Victim / Individual</span>
+                    </label>
+                    <label class="role-opt">
+                        <input type="radio" name="role" value="counselor">
+                        <span data-i18n="role_counselor">🩺 Counsellor</span>
+                    </label>
+                </div>
+
+                <form id="signinForm" class="auth-form">
+                    <label data-i18n="label_email">Email</label>
+                    <input type="email" id="siEmail" required>
+                    <label data-i18n="label_password">Password</label>
+                    <input type="password" id="siPassword" required>
+                    <button type="submit" class="btn btn-primary full" data-i18n="signin_btn">Sign In</button>
+                    <p class="form-msg" id="signinMsg"></p>
+                    <p style="text-align:right;margin-top:-.3rem;"><button type="button" class="link-btn" id="forgotPasswordLink">Forgot password?</button></p>
+                </form>
+
+                <div id="forgotPasswordFlow" class="auth-form hidden">
+                    <div id="fpStep1">
+                        <label>Email</label>
+                        <input type="email" id="fpEmail" placeholder="Enter the email on your account">
+                        <button type="button" class="btn btn-primary full" id="fpSendCodeBtn">Send Verification Code</button>
+                        <p class="form-msg" id="fpMsg1"></p>
+                    </div>
+                    <div id="fpStep2" class="hidden">
+                        <p class="muted">Enter the 4-digit code we emailed you. It expires in 10 minutes.</p>
+                        <label>Verification Code</label>
+                        <input type="text" id="fpCode" inputmode="numeric" maxlength="4" placeholder="0000">
+                        <button type="button" class="btn btn-primary full" id="fpVerifyCodeBtn">Verify Code</button>
+                        <p style="text-align:center;"><button type="button" class="link-btn" id="fpResendBtn">Resend Code</button></p>
+                        <p class="form-msg" id="fpMsg2"></p>
+                    </div>
+                    <div id="fpStep3" class="hidden">
+                        <label>New Password</label>
+                        <input type="password" id="fpNewPassword" minlength="4">
+                        <label>Confirm New Password</label>
+                        <input type="password" id="fpConfirmPassword" minlength="4">
+                        <button type="button" class="btn btn-primary full" id="fpResetBtn">Reset Password</button>
+                        <p class="form-msg" id="fpMsg3"></p>
+                    </div>
+                    <button type="button" class="btn btn-outline full" id="fpBackToSignin" style="margin-top:.8rem;">← Back to Sign In</button>
+                </div>
+
+                <form id="signupForm" class="auth-form hidden">
+                    <label data-i18n="label_name">Display Name (can be anonymous)</label>
+                    <input type="text" id="suName" required>
+                    <label data-i18n="label_email">Email</label>
+                    <input type="email" id="suEmail" required>
+                    <label data-i18n="label_password">Password</label>
+                    <input type="password" id="suPassword" required minlength="4">
+                    <label data-i18n="label_confirm">Confirm Password</label>
+                    <input type="password" id="suConfirm" required minlength="4">
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="suTerms" required>
+                        <span data-i18n="terms_note">I understand MEDHASH is a support prototype and not a replacement for professional or emergency care.</span>
+                    </label>
+                    <button type="submit" class="btn btn-primary full" data-i18n="signup_btn">Create Account</button>
+                    <p class="form-msg" id="signupMsg"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- ---------- ONBOARDING BASELINE ---------- -->
+        <section id="page-onboarding" class="page" data-intro="onboarding">
+            <div class="quiz-card">
+                <h2 data-i18n="baseline_title">Let's set your Mental Health Baseline</h2>
+                <p class="muted" data-i18n="baseline_sub">Short, private, and only stored encrypted on this device. Answer honestly — this becomes the line MEDHASH compares future check-ins against.</p>
+                <div class="progress-bar"><div class="progress-fill" id="quizProgress"></div></div>
+                <div id="quizBody"></div>
+            </div>
+        </section>
+
+        <!-- ---------- VICTIM DASHBOARD ---------- -->
+        <section id="page-victim" class="page" data-intro="victim">
+            <div class="dash-layout">
+                <aside class="dash-sidebar" id="victimSidebar">
+                    <button class="side-btn active" data-tool="overview">🏠 <span data-i18n="tool_overview">Overview</span></button>
+                    <button class="side-btn" data-tool="checkin">📝 <span data-i18n="tool_checkin">Daily Check-In</span></button>
+                    <button class="side-btn" data-tool="diary">📔 <span data-i18n="tool_diary">My Diary</span></button>
+                    <button class="side-btn" data-tool="wellness">🧠 <span data-i18n="tool_wellness">Wellness Screening</span></button>
+                    <button class="side-btn" data-tool="games">🎮 <span data-i18n="tool_games">Mind Games</span></button>
+                    <button class="side-btn" data-tool="detector">📈 <span data-i18n="tool_detector">AI Change Detector</span></button>
+                    <button class="side-btn" data-tool="whatif">🎛️ <span data-i18n="tool_whatif">What-If Simulator</span></button>
+                    <button class="side-btn" data-tool="graph">🕸️ <span data-i18n="tool_graph">Relationship Graph</span></button>
+                    <button class="side-btn" data-tool="patterns">🔍 <span data-i18n="tool_patterns">Pattern Discovery</span></button>
+                    <button class="side-btn" data-tool="report">📊 <span data-i18n="tool_report">Weekly Report</span></button>
+                    <button class="side-btn" data-tool="adaptive">💬 <span data-i18n="tool_adaptive">Adaptive Questions</span></button>
+                    <button class="side-btn" data-tool="voice">🎙️ <span data-i18n="tool_voice">Voice Emotion</span></button>
+                    <button class="side-btn" data-tool="circle">🛡️ <span data-i18n="tool_circle">Safe Circle</span></button>
+                    <button class="side-btn" data-tool="professionals">🧑‍⚕️ <span data-i18n="tool_professionals">Find Professionals</span></button>
+                    <button class="side-btn" data-tool="hospitals">📍 <span data-i18n="tool_hospitals">Nearby Hospitals</span></button>
+                    <button class="side-btn" data-tool="calendar">📅 <span data-i18n="tool_calendar">Calendar</span></button>
+                    <button class="side-btn" data-tool="profile">👤 <span data-i18n="tool_profile">Profile</span></button>
+                    <button class="side-btn" data-tool="sos">🚨 <span data-i18n="tool_sos">SOS Log</span></button>
+                </aside>
+
+                <div class="dash-content">
+
+                    <section class="tool-panel active" data-tool="overview">
+                        <h2 data-i18n="ov_title">Welcome back</h2>
+                        <div class="overview-grid">
+                            <div class="stat-card accent-mint">
+                                <span class="stat-num" id="streakCount">0</span>
+                                <span class="stat-label" data-i18n="ov_streak">Day Streak 🔥</span>
+                            </div>
+                            <div class="stat-card accent-sky">
+                                <span class="stat-num" id="baselineScore">—</span>
+                                <span class="stat-label" data-i18n="ov_baseline">Baseline Score</span>
+                            </div>
+                            <div class="stat-card accent-gold">
+                                <span class="stat-num" id="entryCount">0</span>
+                                <span class="stat-label" data-i18n="ov_entries">Check-Ins Logged</span>
+                            </div>
+                        </div>
+                        <h3 data-i18n="ov_report">This Week at a Glance</h3>
+                        <div class="overview-grid" id="overviewReportMini"></div>
+                        <button class="btn btn-outline" id="viewFullReportBtn" data-i18n="ov_report_view">View Full Weekly Report →</button>
+
+                        <h3 data-i18n="ov_calendar">Your Streak Calendar</h3>
+                        <div class="calendar-grid" id="calendarGrid"></div>
+                    </section>
+
+                    <section class="tool-panel" data-tool="checkin">
+                        <h2 data-i18n="ci_title">Daily Check-In</h2>
+                        <label data-i18n="ci_mood_label">How is your mood right now? (0 = very low, 10 = great)</label>
+                        <input type="range" min="0" max="10" value="5" id="moodSlider">
+                        <div class="mood-readout" id="moodReadout">5 · 🙂</div>
+                        <label data-i18n="ci_tags_label">What's affecting you today?</label>
+                        <div class="tag-picker" id="tagPicker"></div>
+                        <label data-i18n="ci_note_label">Anything you want to note? (optional)</label>
+                        <textarea id="ciNote" rows="3"></textarea>
+                        <button class="btn btn-primary" id="submitCheckin" data-i18n="ci_submit">Save Check-In</button>
+                        <p class="form-msg" id="checkinMsg"></p>
+                    </section>
+
+                    <section class="tool-panel" data-tool="diary">
+                        <h2 data-i18n="di_title">My Diary</h2>
+                        <p class="muted" data-i18n="di_sub">A private, encrypted space to write freely. Only you can read this.</p>
+                        <label data-i18n="di_title_label">Title (optional)</label>
+                        <input type="text" id="diaryTitle" placeholder="Give this entry a title…">
+                        <label data-i18n="di_content_label">What's on your mind?</label>
+                        <textarea id="diaryContent" rows="8" placeholder="Write whatever you need to…"></textarea>
+                        <div class="hero-actions" style="justify-content:flex-start;">
+                            <button class="btn btn-primary" id="saveDiaryBtn" data-i18n="di_save">💾 Save Entry</button>
+                            <button class="btn btn-outline" id="newDiaryBtn" data-i18n="di_new">📝 New Entry</button>
+                        </div>
+                        <p class="form-msg ok" id="diaryMsg"></p>
+                        <h3 data-i18n="di_entries">Your Entries</h3>
+                        <div id="diaryList" class="diary-list"></div>
+                    </section>
+
+                    <section class="tool-panel" data-tool="wellness">
+                        <h2>🧠 Quick Wellness Screening</h2>
+                        <div class="alert-box warn">
+                            <strong>Important:</strong> This cannot diagnose depression, anxiety, trauma, or any mental health condition — from your answers, a face, a photo, or a video. Facial expressions are not a reliable medical signal. Use this only as a light self-check, and speak with a qualified professional for anything more.
+                        </div>
+                        <h3 class="muted">How have you been feeling recently?</h3>
+                        <label>1. Have you been feeling unusually sad or low?</label>
+                        <select id="wq1"><option value="0">Not at all</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Nearly every day</option></select>
+                        <label>2. Have you lost interest in things you normally enjoy?</label>
+                        <select id="wq2"><option value="0">Not at all</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Nearly every day</option></select>
+                        <label>3. Have you been experiencing excessive worry or anxiety?</label>
+                        <select id="wq3"><option value="0">Not at all</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Nearly every day</option></select>
+                        <label>4. Has your sleep changed significantly?</label>
+                        <select id="wq4"><option value="0">No</option><option value="1">A little</option><option value="2">Quite a lot</option><option value="3">Very significantly</option></select>
+                        <label>5. Are you finding it difficult to concentrate?</label>
+                        <select id="wq5"><option value="0">No</option><option value="1">Sometimes</option><option value="2">Often</option><option value="3">Almost always</option></select>
+                        <button class="btn btn-primary" id="runWellnessBtn">Analyze Wellness</button>
+                        <div id="wellnessResult"></div>
+
+                        <hr style="margin:1.6rem 0;border-color:var(--border);">
+                        <h3>📷 Optional Photo / Video Check</h3>
+                        <p class="muted">A responsible AI system should never infer a mental health condition from facial appearance. This is purely a camera-integration demo — nothing is recorded, uploaded, or analyzed.</p>
+                        <input type="file" id="mediaInput" accept="image/*,video/*">
+                        <div class="hero-actions" style="justify-content:flex-start;margin:.8rem 0;">
+                            <button class="btn btn-secondary" id="startCameraBtn">📹 Start Camera</button>
+                            <button class="btn btn-outline" id="stopCameraBtn">⏹ Stop Camera</button>
+                        </div>
+                        <video id="cameraVideo" autoplay playsinline style="width:100%;max-width:420px;border-radius:12px;background:#000;display:none;"></video>
+                        <p id="cameraMessage" class="muted"></p>
+                    </section>
+
+                    <section class="tool-panel" data-tool="games">
+                        <h2 data-i18n="gm_title">🎮 Mind Games</h2>
+                        <p class="muted" data-i18n="gm_sub">Playful, colourful exercises to help you relax and refocus.</p>
+
+                        <div class="game-tabs">
+                            <button class="game-tab active" data-game="memory">🧩 Memory Cards</button>
+                            <button class="game-tab" data-game="breathe">🫧 Breathing Bubble</button>
+                            <button class="game-tab" data-game="words">✨ Word Puzzle</button>
+                            <button class="game-tab" data-game="focus">🎯 Colour Focus</button>
+                        </div>
+
+                        <div class="game-view active" data-gameview="memory">
+                            <div class="game-stats"><span id="memMoves">Moves: 0</span><span id="memMatches">Matches: 0/8</span></div>
+                            <div class="memory-grid" id="memoryGrid"></div>
+                            <button class="btn btn-secondary" id="memNewGameBtn">🔀 New Game</button>
+                            <p id="memMsg" class="form-msg ok"></p>
+                        </div>
+
+                        <div class="game-view" data-gameview="breathe">
+                            <p class="muted">Follow the bubble — inhale as it grows, exhale as it shrinks.</p>
+                            <div class="game-bubble" id="gameBubble"><span id="gameBubbleLabel">Start</span></div>
+                            <p id="gameBreathCount" class="muted">Breaths completed: 0</p>
+                            <button class="btn btn-secondary" id="gameBreatheToggle">Start Breathing</button>
+                        </div>
+
+                        <div class="game-view" data-gameview="words">
+                            <p class="muted">Unscramble the positive word.</p>
+                            <div class="word-tiles" id="wordTiles"></div>
+                            <input type="text" id="wordGuessInput" placeholder="Type your answer…">
+                            <div class="hero-actions" style="justify-content:flex-start;">
+                                <button class="btn btn-primary" id="wordCheckBtn">Check</button>
+                                <button class="btn btn-outline" id="wordHintBtn">💡 Hint</button>
+                                <button class="btn btn-outline" id="wordSkipBtn">⏭️ Skip</button>
+                            </div>
+                            <p id="wordMsg" class="form-msg"></p>
+                            <p class="muted" id="wordStreak">Streak: 0</p>
+                        </div>
+
+                        <div class="game-view" data-gameview="focus">
+                            <p class="muted">Watch the pattern light up, then repeat it by clicking the tiles in the same order.</p>
+                            <div class="focus-grid" id="focusGrid"></div>
+                            <p id="focusLevel" class="muted">Level: 0</p>
+                            <button class="btn btn-secondary" id="focusStartBtn">▶️ Start</button>
+                        </div>
+                    </section>
+
+                    <section class="tool-panel" data-tool="detector">
+                        <h2 data-i18n="cd_title">AI Change Detector</h2>
+                        <p class="muted" data-i18n="cd_sub">Compares your recent check-ins to your baseline and past week to catch shifts early.</p>
+                        <div id="detectorAlert" class="alert-box"></div>
+                        <canvas id="trendCanvas" width="640" height="220"></canvas>
+                    </section>
+
+                    <section class="tool-panel" data-tool="whatif">
+                        <h2 data-i18n="wi_title">What-If Distress Simulator</h2>
+                        <p class="muted" data-i18n="wi_sub">A simplified illustrative model — move the sliders to see how life factors might shift predicted distress.</p>
+                        <div class="slider-grid" id="whatifSliders"></div>
+                        <div class="gauge-wrap">
+                            <div class="gauge-bar"><div class="gauge-fill" id="gaugeFill"></div></div>
+                            <span id="gaugeLabel">0 / 10</span>
+                        </div>
+                        <ul id="whatifTips" class="tips-list"></ul>
+                    </section>
+
+                    <section class="tool-panel" data-tool="graph">
+                        <h2 data-i18n="rg_title">Emotional Relationship Graph</h2>
+                        <p class="muted" data-i18n="rg_sub">Map the people in your life and how they make you feel.</p>
+                        <canvas id="relCanvas" width="640" height="360"></canvas>
+                        <div class="rel-form">
+                            <input type="text" id="relName" placeholder="Name / relationship (e.g. Mom, Best friend)">
+                            <label data-i18n="rg_impact">Emotional impact</label>
+                            <input type="range" min="-5" max="5" value="0" id="relImpact">
+                            <button class="btn btn-secondary" id="addRelBtn" data-i18n="rg_add">Add Person</button>
+                        </div>
+                        <ul class="rel-list" id="relList"></ul>
+                    </section>
+
+                    <section class="tool-panel" data-tool="patterns">
+                        <h2 data-i18n="pd_title">Pattern Discovery AI</h2>
+                        <p class="muted" data-i18n="pd_sub">Rule-based mining across your logged check-ins.</p>
+                        <div id="patternResults" class="insight-list"></div>
+                    </section>
+
+                    <section class="tool-panel" data-tool="report">
+                        <h2 data-i18n="wr_title">Weekly Report</h2>
+                        <p class="muted" id="reportRange"></p>
+                        <div class="overview-grid" id="reportStats"></div>
+                        <canvas id="reportCanvas" width="640" height="200"></canvas>
+                        <h3 data-i18n="wr_tags">Most Logged This Week</h3>
+                        <div id="reportTags" class="tag-picker"></div>
+                        <h3 data-i18n="wr_insights">Insights</h3>
+                        <div id="reportInsights" class="insight-list"></div>
+                        <div class="hero-actions" style="justify-content:flex-start;">
+                            <button class="btn btn-secondary" id="downloadReportBtn" data-i18n="wr_download">⬇️ Download Report</button>
+                        </div>
+                    </section>
+
+                    <section class="tool-panel" data-tool="adaptive">
+                        <h2 data-i18n="aq_title">Adaptive AI Question Generator</h2>
+                        <div class="chat-window" id="adaptiveChat"></div>
+                        <div class="chat-options" id="adaptiveOptions"></div>
+                        <button class="btn btn-outline" id="restartAdaptive" data-i18n="aq_restart">Restart</button>
+                    </section>
+
+                    <section class="tool-panel" data-tool="voice">
+                        <h2 data-i18n="ve_title">Voice-Based Emotion Analysis</h2>
+                        <p class="muted" data-i18n="ve_sub">Speak for a few seconds — MEDHASH listens locally in your browser and estimates the emotion in your words.</p>
+                        <button class="btn btn-primary" id="voiceBtn" data-i18n="ve_start">🎙️ Start Listening</button>
+                        <p id="voiceStatus" class="muted"></p>
+                        <div class="voice-result" id="voiceResult"></div>
+                    </section>
+
+                    <section class="tool-panel" data-tool="circle">
+                        <h2 data-i18n="sc_title">Safe Circle</h2>
+                        <p class="muted" data-i18n="sc_sub">Trusted people who get alerted if you use the Panic Button.</p>
+                        <div class="rel-form">
+                            <input type="text" id="circleName" placeholder="Name">
+                            <input type="text" id="circleContact" placeholder="Phone or email">
+                            <button class="btn btn-secondary" id="addCircleBtn" data-i18n="sc_add">Add Contact</button>
+                        </div>
+                        <ul class="rel-list" id="circleList"></ul>
+                    </section>
+
+                    <section class="tool-panel" data-tool="professionals">
+                        <h2>🧑‍⚕️ Human Counsellor &amp; Doctor Support</h2>
+                        <p class="muted">Connect with qualified professionals instead of relying only on automated tools.</p>
+
+                        <label>Where are you located?</label>
+                        <div class="rel-form">
+                            <input type="text" id="profLocationInput" placeholder="Enter your city or area">
+                            <button class="btn btn-outline" id="profUseLocationBtn">📍 Use My Location</button>
+                        </div>
+                        <p class="muted small" id="profLocationStatus">We only use this to build a live map/search link — nothing is sent to a server or stored.</p>
+
+                        <div class="corner-grid">
+                            <div class="feature-card">
+                                <div class="fc-icon">🧠</div><h4>Clinical Psychologist</h4>
+                                <p>For emotional difficulties, anxiety, depression symptoms, stress and psychological assessment.</p>
+                                <button class="btn btn-secondary" data-prof="Clinical Psychologist">Request Consultation</button>
+                            </div>
+                            <div class="feature-card">
+                                <div class="fc-icon">👨‍⚕️</div><h4>Psychiatrist</h4>
+                                <p>For situations requiring medical mental-health assessment and treatment planning.</p>
+                                <button class="btn btn-secondary" data-prof="Psychiatrist">Request Consultation</button>
+                            </div>
+                            <div class="feature-card">
+                                <div class="fc-icon">💬</div><h4>Mental Health Counsellor</h4>
+                                <p>For supportive conversations, stress management and general emotional wellbeing.</p>
+                                <button class="btn btn-secondary" data-prof="Mental Health Counsellor">Talk to Counsellor</button>
+                            </div>
+                            <div class="feature-card">
+                                <div class="fc-icon">🚑</div><h4>Emergency Medical Support</h4>
+                                <p>If someone is in immediate danger or needs urgent medical care, contact local emergency services or go to the nearest hospital.</p>
+                                <button class="btn btn-danger" id="findHospitalsBtn">Find Nearby Hospital</button>
+                            </div>
+                        </div>
+                        <div id="professionalMessage" class="alert-box info" style="display:none;"></div>
+                        <div id="profSearchResults"></div>
+                        <ul class="rel-list" id="professionalHistory"></ul>
+                    </section>
+
+                    <section class="tool-panel" data-tool="hospitals">
+                        <h2>📍 Hospitals Near Your Live Location</h2>
+                        <p class="muted">Allow location access and MEDHASH will help you search for hospitals near where you are right now.</p>
+                        <button class="btn btn-primary" id="getLocationBtn">📍 Use My Live Location</button>
+                        <div id="locationResult" class="alert-box info">Location has not been requested.</div>
+                        <div id="hospitalList"></div>
+                    </section>
+
+                    <section class="tool-panel" data-tool="calendar">
+                        <h2>📅 Calendar</h2>
+                        <div class="clock" id="liveClockWidget">Loading…</div>
+                        <div class="calendar-header">
+                            <button class="btn btn-outline" id="ucPrev">← Previous</button>
+                            <div class="calendar-title" id="ucTitle"></div>
+                            <button class="btn btn-outline" id="ucNext">Next →</button>
+                        </div>
+                        <div class="uc-calendar">
+                            <div class="uc-day-name">Sun</div><div class="uc-day-name">Mon</div><div class="uc-day-name">Tue</div>
+                            <div class="uc-day-name">Wed</div><div class="uc-day-name">Thu</div><div class="uc-day-name">Fri</div><div class="uc-day-name">Sat</div>
+                        </div>
+                        <div class="uc-calendar" id="ucDays"></div>
+                        <div class="alert-box info">Selected Date: <strong id="ucSelectedDate">None</strong></div>
+                    </section>
+
+                    <section class="tool-panel" data-tool="profile">
+                        <h2>👤 Basic Profile</h2>
+                        <div class="profile-photo-row">
+                            <img id="profilePhotoPreview" class="profile-photo" alt="Profile photo" style="display:none;">
+                            <div id="profilePhotoPlaceholder" class="profile-photo-placeholder">🧑</div>
+                            <div>
+                                <input type="file" id="profilePhotoInput" accept="image/*">
+                                <button class="btn btn-outline" id="removePhotoBtn" style="display:none;margin-top:.5rem;">Remove Photo</button>
+                            </div>
+                        </div>
+                        <div class="profile-grid">
+                            <div>
+                                <label>Full Name</label>
+                                <input id="profileName" type="text" placeholder="Enter your name">
+                                <label>Age</label>
+                                <input id="profileAge" type="number" placeholder="Enter age">
+                                <label>Phone Number</label>
+                                <input id="profilePhone" type="tel" placeholder="Enter phone">
+                            </div>
+                            <div>
+                                <label>Email</label>
+                                <input id="profileEmail" type="email" placeholder="Enter email">
+                                <label>City</label>
+                                <input id="profileCity" type="text" placeholder="Enter city">
+                                <label>Emergency Contact</label>
+                                <input id="profileEmergency" type="text" placeholder="Emergency contact">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="saveProfileBtn">💾 Save Profile</button>
+                        <p class="form-msg ok" id="profileMsg"></p>
+                        <div id="profileDisplay" class="alert-box info" style="display:none;"></div>
+                    </section>
+
+                    <section class="tool-panel" data-tool="sos">
+                        <h2 data-i18n="sl_title">SOS Log</h2>
+                        <p class="muted" data-i18n="sl_sub">A local, encrypted record of every alert MEDHASH has simulated sending.</p>
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="autoAlertToggle" checked>
+                            <span data-i18n="sl_autoalert">Auto-alert Safe Circle when the Panic Button is pressed</span>
+                        </label>
+                        <ul class="rel-list" id="sosLogList"></ul>
+                    </section>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- COUNSELOR DASHBOARD ---------- -->
+        <section id="page-counselor" class="page" data-intro="counselor">
+            <div class="counselor-wrap">
+
+                <div class="counselor-header">
+                    <h2>MEDHASH Counsellor Dashboard</h2>
+                    <div class="counselor-header-actions">🔔 <span id="counselorAlertBadge">0</span> &nbsp;·&nbsp; 👤 <span id="counselorProfileName">Counsellor</span></div>
+                </div>
+
+                <div class="overview-grid" id="counselorStats"></div>
+
+                <div class="resp-card">
+                    <h3>🚨 Patients Needing Attention</h3>
+                    <ul class="rel-list" id="attentionList"></ul>
+                </div>
+
+                <div class="resp-card">
+                    <h3>📈 Wellbeing Overview</h3>
+                    <p class="muted">Average mood across your whole caseload over the last 14 days.</p>
+                    <canvas id="wellbeingCanvas" width="640" height="200"></canvas>
+                </div>
+
+                <div class="resp-card">
+                    <h3>🤖 AI Counsellor Copilot</h3>
+                    <p class="muted">Select a patient below (or from the alerts/schedule) to see key changes, suggested questions, and a draft session summary.</p>
+                </div>
+
+                <div class="resp-card">
+                    <h3>📅 Today's Schedule</h3>
+                    <ul class="rel-list" id="scheduleList"></ul>
+                </div>
+
+                <div class="resp-card">
+                    <h3>➕ Add New Patient</h3>
+                    <div class="profile-grid">
+                        <div>
+                            <label>Patient Name</label>
+                            <input type="text" id="newPatientName" placeholder="Enter patient's name">
+                        </div>
+                        <div>
+                            <label>Age</label>
+                            <input type="number" id="newPatientAge" placeholder="Age" min="1" max="120">
+                        </div>
+                    </div>
+                    <label>Initial Mood <span id="newPatientMoodVal">5</span>/10</label>
+                    <input type="range" min="0" max="10" value="5" id="newPatientMood">
+                    <button class="btn btn-primary" id="addPatientBtn">➕ Add Patient</button>
+                    <p class="form-msg ok" id="addPatientMsg"></p>
+                </div>
+
+                <div class="resp-card">
+                    <h3>👥 My Patients</h3>
+                    <div class="patients-toolbar">
+                        <input type="text" id="patientSearch" placeholder="Search patients…">
+                        <select id="patientFilter">
+                            <option value="all">All Patients</option>
+                            <option value="attention">Needs Attention</option>
+                            <option value="flagged">Flagged</option>
+                        </select>
+                        <select id="patientSort">
+                            <option value="name">Sort: Name</option>
+                            <option value="mood">Sort: Lowest Mood</option>
+                            <option value="recent">Sort: Most Recent Check-in</option>
+                        </select>
+                    </div>
+                    <div id="clientList" class="client-list"></div>
+                </div>
+
+                <div class="resp-card" id="clientDetailCard" style="display:none;">
+                    <h3>🩺 Patient Detail — <span id="clientDetailName"></span></h3>
+                    <div id="clientDetail" class="client-detail"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ---------- RESPONSIBLE AI ---------- -->
+        <section id="page-responsible" class="page" data-intro="responsible">
+            <div class="responsible-wrap">
+                <h2 data-i18n="ra_title">Responsible AI &amp; Safety</h2>
+
+                <div class="resp-card">
+                    <h3 data-i18n="ra_1_h">🤖 How "AI" works in this prototype</h3>
+                    <p data-i18n="ra_1_p">Every AI-labelled feature here (Change Detector, Pattern Discovery, Adaptive Questions, What-If Simulator, Voice Emotion) is a transparent, rule-based simulation that runs entirely in your browser. Nothing is a clinical diagnostic tool, and no data is sent to any server.</p>
+                </div>
+                <div class="resp-card">
+                    <h3>📷 About the Optional Camera Check</h3>
+                    <p>The Wellness Screening tool includes an optional camera preview purely to demonstrate the integration. No video or image is ever recorded, stored, uploaded, or analyzed — and no responsible AI system should claim to diagnose a mental health condition from a face, photo, or video.</p>
+                </div>
+                <div class="resp-card">
+                    <h3 data-i18n="ra_2_h">🔒 Privacy &amp; Encryption</h3>
+                    <p data-i18n="ra_2_p">Your check-ins and baseline are encrypted on-device (AES-GCM via the Web Crypto API) using a key derived from your password before being saved to local storage. If your browser doesn't support this, data is still kept local-only, never transmitted.</p>
+                </div>
+                <div class="resp-card">
+                    <h3 data-i18n="ra_3_h">🚨 About SOS &amp; the Panic Button</h3>
+                    <p data-i18n="ra_3_p">This is a demo prototype with no backend server — "alerts" to your Safe Circle or NGOs are simulated and logged locally, not actually transmitted. In a real emergency, always contact local emergency services directly.</p>
+                </div>
+                <div class="resp-card">
+                    <h3 data-i18n="ra_4_h">☎️ Crisis Resources</h3>
+                    <ul>
+                        <li>🇺🇸 US &amp; Canada — 988 Suicide &amp; Crisis Lifeline</li>
+                        <li>🇬🇧 🇮🇪 UK &amp; Ireland — Samaritans: 116 123</li>
+                        <li>🇮🇳 India — iCall: 9152987821 / Vandrevala Foundation: 1860 2662 345</li>
+                        <li data-i18n="ra_4_other">Elsewhere — please search for your country's crisis helpline, or contact local emergency services.</li>
+                    </ul>
+                </div>
+                <div class="resp-card">
+                    <h3 data-i18n="ra_5_h">🌍 Accessibility &amp; Language</h3>
+                    <p data-i18n="ra_5_p">Interface labels are available in English, Hindi and Spanish. AI-generated insights are currently produced in English.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <p data-i18n="footer_disclaimer">MEDHASH is a student/portfolio prototype and is not a licensed medical or crisis-response service. If you are in danger, contact local emergency services immediately.</p>
+        <p>© 2026 MEDHASH</p>
+    </footer>
+
+    <!-- ================= FLOATING CORNERS ================= -->
+    <button class="corner corner-tl" id="streakCorner" title="Streak">🔥 <span id="cornerStreak">0</span></button>
+    <button class="corner corner-tr" id="safeCircleCorner" title="Safe Circle">🛡️</button>
+    <button class="corner corner-bl" id="assistantCorner" title="AI Assistant">💬</button>
+    <button class="corner corner-br" id="panicCorner" title="Panic Button">🚨</button>
+
+    <!-- ================= AI ASSISTANT / HEALING BOT PANEL ================= -->
+    <div class="floating-panel" id="assistantPanel">
+        <div class="fp-header">
+            <span data-i18n="fp_assistant_title">🌿 MEDHASH Assistant</span>
+            <button class="fp-close" data-close="assistantPanel">✕</button>
+        </div>
+        <div class="fp-tabs">
+            <button class="fp-tab active" data-fptab="chat" data-i18n="fp_tab_chat">Chat</button>
+            <button class="fp-tab" data-fptab="breathe" data-i18n="fp_tab_breathe">Breathe</button>
+            <button class="fp-tab" data-fptab="ground" data-i18n="fp_tab_ground">Grounding</button>
+        </div>
+        <div class="fp-body">
+            <div class="fp-view active" data-fpview="chat">
+                <div class="chat-window" id="assistantChat"></div>
+                <div class="chat-input-row">
+                    <input type="text" id="assistantInput" placeholder="Type how you're feeling…">
+                    <button class="btn btn-primary" id="assistantSend">➤</button>
+                </div>
+            </div>
+            <div class="fp-view" data-fpview="breathe">
+                <p class="muted" data-i18n="fp_breathe_sub">Follow the circle. Inhale as it grows, exhale as it shrinks.</p>
+                <div class="breathe-circle" id="breatheCircle"><span id="breatheLabel">Start</span></div>
+                <button class="btn btn-secondary" id="breatheToggle" data-i18n="fp_breathe_btn">Start Breathing Exercise</button>
+            </div>
+            <div class="fp-view" data-fpview="ground">
+                <p class="muted" data-i18n="fp_ground_sub">5-4-3-2-1 grounding technique</p>
+                <div id="groundingSteps" class="grounding-steps"></div>
+                <button class="btn btn-secondary" id="groundNext" data-i18n="fp_ground_btn">Next Step</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SAFE CIRCLE QUICK PANEL ================= -->
+    <div class="floating-panel" id="safeCirclePanel">
+        <div class="fp-header">
+            <span data-i18n="fp_circle_title">🛡️ Safe Circle</span>
+            <button class="fp-close" data-close="safeCirclePanel">✕</button>
+        </div>
+        <div class="fp-body">
+            <ul class="rel-list" id="quickCircleList"></ul>
+            <button class="btn btn-danger full" id="quickSosBtn" data-i18n="fp_circle_sos">🚨 Send SOS to Safe Circle</button>
+        </div>
+    </div>
+
+    <!-- ================= INTRO / "KNOW BEFORE PROCEEDING" MODAL ================= -->
+    <div class="modal-backdrop" id="introBackdrop">
+        <div class="modal-card">
+            <h3 id="introTitle"></h3>
+            <p id="introText"></p>
+            <button class="btn btn-primary" id="introOk" data-i18n="intro_ok">Got it, continue</button>
+        </div>
+    </div>
+
+</div>
+<script src="script.js" defer></script>
+</body>
+</html>
